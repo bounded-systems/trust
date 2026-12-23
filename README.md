@@ -32,7 +32,7 @@ emit the *exact formats* — our attestations are now proven-conformant in-toto
 Statement v1 + SLSA Provenance v1 documents (row 4.5, validated against the
 published specs) — but we still do **not** print a SLSA *level* until the
 build-integrity *requirements* of that level are met. Conformance on the format;
-kinship on the level. ([positioning.md](../dotgithub/docs/positioning.md))
+kinship on the level. ([positioning.md](https://github.com/bounded-systems/.github/blob/main/docs/positioning.md))
 
 ## Posture at a glance
 
