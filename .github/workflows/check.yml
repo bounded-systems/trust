@@ -1,0 +1,24 @@
+# Builds the site and renders the contract claims from the live trellis status.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: [.github/workflows/check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the site
+        run: node site/build.mjs && test -s site/dist/index.html
+      - name: Render the contract claims
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/status.json" https://raw.githubusercontent.com/bounded-systems/trellis/status/status.json
+          node scripts/render-contracts.mjs "$RUNNER_TEMP/status.json"
